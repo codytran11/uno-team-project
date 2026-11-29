@@ -20,6 +20,8 @@ class Player{
     virtual int chooseCard(const Card& topCard) = 0;
 
   protected:
+
+std::string name_; // stores the player's name (Gabe)
     std::vector<Card> hand_;
 };
 
