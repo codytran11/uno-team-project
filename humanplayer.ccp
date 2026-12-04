@@ -34,11 +34,7 @@ std::cout << "Invalid input!" << std::endl;
 continue;
 }
 
-//Forgot to add this
-if(!hand_[choice -1].canPlay(topCard)){
-std::cout << "You are not allowed to use that!" << std::endl;
-continue;
-}
+
 //Return -1 if the player wants to draw
   if(choice == 0){
 return -1;
@@ -49,7 +45,11 @@ std::cout << "Invalid card number!" << std::endl;
 continue; //I got this from the Code I was working with in VS
 
   }
-
+//Forgot to add this
+if(!hand_[choice -1].canPlay(topCard)){
+std::cout << "You are not allowed to use that!" << std::endl;
+continue;
+}
 return choice -1;
 
   }
