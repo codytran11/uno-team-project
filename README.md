@@ -11,6 +11,7 @@ Polymorphism: provide different implementations of the virtual chooseCard() func
 
 ## Division of Work
 
+### Cody Tran
 - card.h and card.cpp
 - deck.h and deck.cpp
 - game.h and game.cpp
