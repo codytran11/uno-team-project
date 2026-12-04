@@ -1,5 +1,6 @@
 #include "game.h"
 #include <iostream>
+using namespace std;
 
 Game::Game(Player& human, Player& computer){
   players_[0] = &human;
@@ -10,11 +11,11 @@ Game::Game(Player& human, Player& computer){
 void Game::setup(){
   deck_.shuffle();
 
-  for(int i =0; i<7; i++){
+  for(int i =0; i<7; i++){  // Deal seven cards to each player.
     players_[0]->addCard(deck_.drawCard());
     players_[1]->addCard(deck_.drawCard());
   }
-  discardPile_.push_back(deck_.drawCard());
+  discardPile_.push_back(deck_.drawCard()); // first card to play
 }
 
 bool Game::prepareDraw()
@@ -27,7 +28,7 @@ bool Game::prepareDraw()
     return false;
   }
 
-  Card topCard = discardPile_.back();
+  Card topCard = discardPile_.back(); // recycle the deck 
   discardPile_.pop_back();
 
   deck_.refill(discardPile_);
@@ -51,7 +52,7 @@ void Game::play(){
     std::cout << current->getName() << "'s turn"<<std::endl;
 
     int choice = current->chooseCard(discardPile_.back());
-    if(choice == -1){
+    if(choice == -1){ // drawing
       if(!prepareDraw()){
         std::cout << "No cards available. Game ends in draw."<<std::endl;
         return;
@@ -62,7 +63,7 @@ void Game::play(){
       std::cout << current->getName() << " draws a card."<<std::endl;
 
     }
-    else{
+    else{ // playing
       Card played = current->removeCard(choice);
       discardPile_.push_back(played);
 

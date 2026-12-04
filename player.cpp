@@ -25,5 +25,5 @@ Card Player::removeCard(int index){
 
   hand_.erase(hand_.begin() + index);
 
-  return remove;
+  return removed;
 }
