@@ -1,4 +1,4 @@
-#ifdef COMPUTERPLAYER_H
+#ifndef COMPUTERPLAYER_H
 #define COMPUTERPLAYER_H
 
 #include "player.h"
@@ -7,7 +7,7 @@
 class ComputerPlayer : public Player{
 public:
 
-computerPlayer(std:: string name);
+ComputerPlayer(std:: string name);
 
 //Lets get the computer to pick a card!
 
