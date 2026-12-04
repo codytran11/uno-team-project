@@ -1,9 +1,8 @@
 #include "humanplayer.h"
 #include <iostream>
-#include <limits>
 
 //The constructor gives the player's name to the Player class right below
-HumanPlayer::Human(std::string name) : Player(name) {
+HumanPlayer::HumanPlayer(std::string name) : Player(name) {
 
 }
 
@@ -32,6 +31,12 @@ std::cin.clear();
 std::cin.ignore(1000, '\n');
 
 std::cout << "Invalid input!" << std::endl;
+continue;
+}
+
+//Forgot to add this
+if(!hand_[choice -1].canPlay(topCard)){
+std::cout << "You are not allowed to use that!" << std::endl;
 continue;
 }
 //Return -1 if the player wants to draw
