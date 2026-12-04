@@ -11,9 +11,9 @@ int main(){
 
   //Create the game with both of them in
 
-  Game game(Messi, Goat);
+  Game game(human, computer);
 
-  game.setup()
+  game.setup();
 
   //Should start playing uno here
     game.play();
