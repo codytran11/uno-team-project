@@ -13,6 +13,10 @@ std::string Player::getName() const {
 }
 
 int Player::getHandSize() const {
+  return hand_.size();
+}
+
+void Player::addCard(const Card& card){ //This would just add a card to the players hand
   hand_.push_back(card);
 }
 
